@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movement OS | KIN-013 Phase 2 (Week 4)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #050505; 
+            color: #ffffff; 
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #555555; }
+        
+        .phase-content { display: none; }
+        .phase-content.active { display: block; animation: fadeIn 0.3s ease-in; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .clock-display { font-family: 'Courier New', Courier, monospace; letter-spacing: 0.1em; }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- SIDEBAR: Navigation & Clock -->
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#333333] bg-[#050505] p-8 flex flex-col overflow-y-auto">
+        <div class="mb-8">
+            <p class="text-xs tracking-widest text-gray-500 font-bold uppercase mb-2">Protocol</p>
+            <h1 class="text-2xl text-white">KIN-013_P2_W4</h1>
+            <p class="text-sm text-gray-400 mt-2">Phase 2: Mat Flow (Cardio/Yoga)</p>
+        </div>
+
+        <!-- SESSION CLOCK MODULE -->
+        <div class="mb-12 border border-[#333333] bg-[#111111] p-6">
+            <h3 class="text-xs uppercase tracking-widest text-gray-500 mb-4">Session Clock</h3>
+            <div id="timerDisplay" class="clock-display text-4xl text-white mb-6 text-center">00:00</div>
+            <div class="flex space-x-4">
+                <button id="startBtn" onclick="toggleTimer()" class="flex-1 border border-[#333333] bg-[#050505] hover:bg-[#222222] transition-colors py-2 text-sm font-semibold tracking-wide">START</button>
+                <button onclick="resetTimer()" class="flex-1 border border-[#333333] bg-[#050505] hover:bg-[#222222] transition-colors py-2 text-sm font-semibold tracking-wide text-gray-500">RESET</button>
+            </div>
+        </div>
+
+        <nav class="flex-1 space-y-4" id="nav-menu">
+            <button onclick="switchPhase('primer')" class="nav-btn w-full text-left p-4 border border-[#333333] bg-[#111111] hover:border-gray-500 transition-colors active-nav">
+                <span class="text-xs text-gray-500 block mb-1">0:00 - 10:00</span>
+                <span class="font-semibold tracking-wide">1. Primer (Active Flow)</span>
+            </button>
+            <button onclick="switchPhase('anchor')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">10:00 - 25:00</span>
+                <span class="font-semibold tracking-wide">2. Anchor (Ab 5 Series)</span>
+            </button>
+            <button onclick="switchPhase('crucible')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">25:00 - 40:00</span>
+                <span class="font-semibold tracking-wide">3. Crucible (Teaser Twist)</span>
+            </button>
+            <button onclick="switchPhase('unwind')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">40:00 - 50:00</span>
+                <span class="font-semibold tracking-wide">4. Unwind (Saw to Z-Sit)</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 bg-[#050505] p-8 md:p-16 overflow-y-auto" id="content-area">
+        
+        <!-- PHASE 1: PRIMER -->
+        <div id="primer" class="phase-content active">
+            <h2 class="text-4xl mb-2">The Primer (Decompress)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Pike to Plank to Swan</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Pike hips up (Down Dog stretch)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Articulate forward into Plank</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Extend into Swan (Anterior opening)</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Maintain scapular depression during extension. Do not collapse the shoulders into the ears.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Move like a continuous wave crashing onto the beach and pulling back."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROGRESSION TIER -->
+            <div class="border border-[#333333] bg-[#0a0a0a] p-8 mb-8">
+                <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-2">Progression / Regression</h3>
+                <p class="text-gray-300"><span class="text-white font-semibold">Regression:</span> Drop knees to the mat during the Plank and Swan transitions to protect the lower back.</p>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Dumping the weight into the lower back during the Swan instead of extending from the upper spine.</p>
+            </div>
+        </div>
+
+        <!-- PHASE 2: ANCHOR -->
+        <div id="anchor" class="phase-content">
+            <h2 class="text-4xl mb-2">The Anchor (Stabilize)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">The Ab 5 Series (Continuous Flow)</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Single Leg Stretch & Double Leg Stretch</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Scissors & Double Straight Leg Lower/Lift</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Criss-Cross (Rotational Burnout)</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Maintain deep C-curve throughout. In Criss-Cross, rotate from the ribs, not the elbows.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Your head is resting heavily in a hammock made by your hands."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROGRESSION TIER -->
+            <div class="border border-[#333333] bg-[#0a0a0a] p-8 mb-8">
+                <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-2">Progression / Regression</h3>
+                <p class="text-gray-300"><span class="text-white font-semibold">Regression:</span> Leave the head resting on the mat to eliminate neck strain, focusing purely on leg levers.</p>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">CRITICAL Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Yanking on the neck with the hands, or the lumbar spine popping off the mat during the Lower/Lift.</p>
+            </div>
+        </div>
+
+        <!-- PHASE 3: CRUCIBLE -->
+        <div id="crucible" class="phase-content">
+            <h2 class="text-4xl mb-2">The Crucible (Tax)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Teaser with Oblique Twist</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Articulate up to V-Sit balance</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Hold balance behind sit-bones</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Twist torso Right and Left</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Segmental roll down to mat</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Rotation without shifting the sit-bones. Maintain J-curve in the lower back.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Balance perfectly on the tripod of your pelvis while wringing the towel."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROGRESSION TIER -->
+            <div class="border border-[#333333] bg-[#0a0a0a] p-8 mb-8">
+                <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-2">Progression / Regression</h3>
+                <p class="text-gray-300"><span class="text-white font-semibold">Regression:</span> Feet flat on the floor, knees bent.<br><span class="text-white font-semibold">Progression:</span> Legs fully straight at 45 degrees, holding a light weight.</p>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Hinging up with a flat "Gym Back" instead of articulating and rolling behind the sit-bones.</p>
+            </div>
+        </div>
+
+        <!-- PHASE 4: UNWIND -->
+        <div id="unwind" class="phase-content">
+            <h2 class="text-4xl mb-2">The Integration (Unwind)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Flowing Saw to Mermaid</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Spine Stretch Forward</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Rotate and dive into The Saw</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Sweep legs into Z-Sit Mermaid stretch</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Axial elongation transitioning smoothly into lateral flexion.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Paint a massive, continuous circle around your body with your fingertips."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROGRESSION TIER -->
+            <div class="border border-[#333333] bg-[#0a0a0a] p-8 mb-8">
+                <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-2">Progression / Regression</h3>
+                <p class="text-gray-300"><span class="text-white font-semibold">Regression:</span> Sit on a yoga block or rolled towel if tight hamstrings prevent sitting tall.</p>
+            </div>
+
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Both sit-bones lifting off the mat during the lateral reach of the Mermaid.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Phase Switching Logic
+        function switchPhase(phaseId) {
+            document.querySelectorAll('.phase-content').forEach(el => { el.classList.remove('active'); });
+            document.getElementById(phaseId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-[#111111]'); });
+            event.currentTarget.classList.add('bg-[#111111]');
+        }
+
+        // Timer Logic
+        let timerInterval;
+        let seconds = 0;
+        let isRunning = false;
+
+        function updateDisplay() {
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('startBtn');
+            if (isRunning) {
+                clearInterval(timerInterval);
+                btn.innerText = 'RESUME';
+                btn.classList.replace('text-red-500', 'text-white');
+            } else {
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    updateDisplay();
+                }, 1000);
+                btn.innerText = 'PAUSE';
+                btn.classList.add('text-red-500');
+            }
+            isRunning = !isRunning;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            seconds = 0;
+            isRunning = false;
+            updateDisplay();
+            const btn = document.getElementById('startBtn');
+            btn.innerText = 'START';
+            btn.classList.remove('text-red-500');
+            btn.classList.add('text-white');
+        }
+    </script>
+</body>
+</html>
